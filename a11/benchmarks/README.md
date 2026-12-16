@@ -26,7 +26,7 @@ rebatch mode's pool holds whole input streams. See "Why cold" below.
 Only real `encode()` calls live in `tensor_encoder_benchmark`; every bespoke
 hand-coded kernel belongs under `paper/`.
 
-The catalog (`BenchmarkCases.h`) holds each case's input generator and a11
+The catalog (`BenchmarkCases.h`) holds each case's input generator and A11
 config, independent of how it runs. Modes (`Modes.h`) run the cases: the encode
 mode registers each case as `<case>` and the rebatch mode as
 `rebatchEncoder_<case>`. A case is named by shape plus data variant, e.g.
@@ -42,9 +42,9 @@ mode covers them.
 | `tiled_transpose_benchmark` | The full-transpose ladder (column-major → row-major): naive strided, 1D tiling, 2D register tiling, 2D + software prefetch, rectangular tiles, swept across feature counts against the column-major `memcpy` ceiling. |
 | `null_strategies_benchmark` | Dense null handling — baseline / naive / sparse-patch (ctz bitmap) / streaming (NT), with and without a presence mask — cache-resident, cold-temporal and cold-streaming. Batch size set with `--null_batch`. |
 | `map_scatter_strategies_benchmark` | Dense-feature-from-MAP pivot (scatter) strategies: direct scatter with F14 lookup, pre-normalized index, radix-partition, per-feature write-combine with non-temporal stores, and a purpose-built open-addressing table — isolating the pivot kernel (and its `feature_id`→column lookup cost) from Velox decode. |
-| `copy_strategies_benchmark` | Dense copy/write strategies across batch sizes and thread counts: hot/cold `memcpy`, non-temporal (streaming) stores, zero-copy wrap, vs the a11 dense encoder (hot/cold/streaming output). |
+| `copy_strategies_benchmark` | Dense copy/write strategies across batch sizes and thread counts: hot/cold `memcpy`, non-temporal (streaming) stores, zero-copy wrap, vs the A11 dense encoder (hot/cold/streaming output). |
 
-All but `copy_strategies_benchmark` are free of Velox and a11 dependencies and
+All but `copy_strategies_benchmark` are free of Velox and A11 dependencies and
 share their cold pools, pool cursor and throughput counter through
 `paper/PaperBenchUtils.h`.
 

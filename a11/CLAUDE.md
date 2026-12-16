@@ -31,7 +31,7 @@ When adding or modifying encode paths in `TensorEncoder.cpp`, update the doc com
 
 ## PyTorch API Usage
 
-Use `at::` (ATen) APIs instead of `torch::` (C++ frontend) APIs. The `torch::` functions (`torch::randn`, `torch::tensor`, `torch::empty`, `torch::zeros`, `torch::ones`) are thin wrappers around identical `at::` equivalents, but pull in the much larger libtorch C++ frontend, which a11 does not otherwise need.
+Use `at::` (ATen) APIs instead of `torch::` (C++ frontend) APIs. The `torch::` functions (`torch::randn`, `torch::tensor`, `torch::empty`, `torch::zeros`, `torch::ones`) are thin wrappers around identical `at::` equivalents, but pull in the much larger libtorch C++ frontend, which A11 does not otherwise need.
 
 - Use `at::randn`, `at::tensor`, `at::ones`, `at::empty`, `at::zeros` instead of `torch::` equivalents.
 - Use `at::kBool`, `at::kLong`, `at::kInt` instead of `torch::kBool`, `torch::kLong`, `torch::kInt`.
@@ -40,7 +40,7 @@ Use `at::` (ATen) APIs instead of `torch::` (C++ frontend) APIs. The `torch::` f
 
 ## Dependencies
 
-Be conservative about adding external dependencies to a11. The library should only depend on Velox and core PyTorch (ATen/c10) libraries. Avoid pulling in other frameworks, internal libraries, or third-party packages unless absolutely necessary. If a dependency seems needed, flag it for discussion rather than adding it silently.
+Be conservative about adding external dependencies to A11. The library should only depend on Velox and core PyTorch (ATen/c10) libraries. Avoid pulling in other frameworks, internal libraries, or third-party packages unless absolutely necessary. If a dependency seems needed, flag it for discussion rather than adding it silently.
 
 ## Wire Format
 
