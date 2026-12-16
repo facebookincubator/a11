@@ -53,7 +53,6 @@ inline std::string errorMessage(const char* s) {
   return s;
 }
 
-#if FMT_VERSION >= 100000
 template <typename T, typename = void>
 struct IsOstreamable : std::false_type {};
 
@@ -80,15 +79,10 @@ decltype(auto) toFormatArg(const T& arg) {
     return (arg);
   }
 }
-#endif
 
 template <typename... Args>
 std::string errorMessage(fmt::string_view fmtStr, const Args&... args) {
-#if FMT_VERSION >= 100000
   return fmt::format(fmt::runtime(fmtStr), toFormatArg(args)...);
-#else
-  return fmt::vformat(fmtStr, fmt::make_format_args(args...));
-#endif
 }
 
 // Defined in Exceptions.cpp.
