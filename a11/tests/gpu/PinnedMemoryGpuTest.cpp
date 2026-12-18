@@ -67,9 +67,8 @@ at::Tensor makeOffsets(std::vector<std::pair<int64_t, int64_t>> pairs) {
 class PinnedMemoryGpuTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    if (!test::pinnedMemoryAvailable()) {
-      GTEST_SKIP() << "Pinned memory not available";
-    }
+    ASSERT_TRUE(test::pinnedMemoryAvailable())
+        << "Requires a working CUDA pinned-memory allocator";
   }
 };
 
